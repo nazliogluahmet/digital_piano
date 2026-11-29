@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book · pianoviz</title>
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/nav.css">
+</head>
+<body class="book">
+<header id="top">
+  <h1 class="page-title">Book</h1>
+  <span class="dim">Music theory to read, with pictures you can hear</span>
+  <span class="push-right" id="sound-status">Sound: laptop</span>
+  <button id="piano-connect" hidden>Connect piano</button>
+</header>
+<div id="book">
+  <nav id="contents" aria-label="Chapters"></nav>
+  <main id="chapter" aria-live="polite"></main>
+</div>
+<script type="module" src="/app/nav.js"></script>
+<script type="module" src="/app/book.js"></script>
+</body>
+</html>
