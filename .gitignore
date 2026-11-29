@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+/out/
+/songs/
+*.egg-info/
+
+# local only: your app data (database, practice history, window storage), notes and personal files
+/data/
+/study_plan/
+/piano_transcriber/
+/.claude/
+/PLAN.md
+*.jpeg
+*.jpg
+*.log
