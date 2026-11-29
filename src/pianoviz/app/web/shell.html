@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pianoviz</title>
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/nav.css">
+<link rel="stylesheet" href="/app/shell.css">
+</head>
+<body class="shell" data-no-nav>
+<div id="stage"><iframe id="page" title="pianoviz" allow="midi; autoplay; fullscreen"></iframe></div>
+
+<footer id="bar" hidden aria-label="Music">
+  <div class="bar-now">
+    <span class="bar-art" aria-hidden="true"></span>
+    <div class="bar-text"><strong id="bar-title"></strong><span id="bar-sub"></span></div>
+  </div>
+  <div class="bar-mid">
+    <div class="bar-buttons">
+      <button id="b-shuffle" title="Shuffle: mix the songs up" aria-label="Shuffle"></button>
+      <button id="b-prev" title="Previous song (or the start of this one)" aria-label="Previous"></button>
+      <button id="b-play" class="round" title="Play or pause" aria-label="Play"></button>
+      <button id="b-next" title="Next song" aria-label="Next"></button>
+      <button id="b-repeat" title="Repeat: off, all songs, this song" aria-label="Repeat"></button>
+    </div>
+    <div class="bar-seek">
+      <span id="b-time">0:00</span>
+      <input id="b-seek" type="range" min="0" max="0" step="1" value="0" aria-label="Position in the song">
+      <span id="b-length">0:00</span>
+    </div>
+  </div>
+  <div class="bar-end">
+    <button id="b-source" class="pill" title="What you hear: the original recording, or your digital piano playing the notes">My digital piano</button>
+    <button id="b-watch" title="Watch this song's falling notes, from here" aria-label="Watch"></button>
+    <button id="b-piano" title="What you hear, and your digital piano" aria-label="What you hear"></button>
+    <button id="b-sleep" title="Sleep timer: stop the music after a while" aria-label="Sleep timer"></button>
+    <button id="b-queue" title="The queue: what plays next" aria-label="Queue"></button>
+    <label class="bar-volume" title="Volume"><span id="b-vol-icon"></span>
+      <input id="b-volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></label>
+  </div>
+</footer>
+<div id="panel" hidden></div>
+<audio id="music" preload="auto"></audio>
+<script type="module" src="/app/shell.js"></script>
+</body>
+</html>

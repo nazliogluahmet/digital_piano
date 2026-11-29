@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listen · pianoviz</title>
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/nav.css">
+</head>
+<body class="listen">
+<header id="top">
+  <h1 class="page-title">Listen</h1>
+  <span class="dim" id="listen-summary"></span>
+</header>
+<main id="listen-page" aria-live="polite">
+  <p class="listen-intro">Pick what to hear and it plays song after song, by itself, round and round. Hear each song as
+    <strong>the original recording</strong> or <strong>on your digital piano</strong>: the FP-10 plays the song's notes
+    while the recording, muted, keeps time (switch with the pill in the bar). The bar at the bottom keeps going while you
+    read the Book, practise or do anything else in the app: pause, skip, shuffle, repeat, set a sleep timer.</p>
+  <p class="restart-note" id="listen-restart" hidden>pianoviz was opened before this version of listening. Close it and open
+    it again for everything to work.</p>
+  <div id="listen-now" class="card" hidden></div>
+  <h2>Everything</h2>
+  <div class="sources" id="listen-all"></div>
+  <h2 id="h-sets">Recordings</h2>
+  <div class="sources" id="listen-sets"></div>
+  <h2 id="h-setlists" hidden>Your setlists</h2>
+  <div class="sources" id="listen-setlists"></div>
+  <p class="dim" id="listen-missing" hidden></p>
+</main>
+<script type="module" src="/app/nav.js"></script>
+<script type="module" src="/app/listen.js"></script>
+</body>
+</html>

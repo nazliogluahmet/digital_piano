@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice · pianoviz</title>
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/nav.css">
+</head>
+<body class="practice">
+<header id="top">
+  <h1 class="page-title">Practice</h1>
+  <span class="dim">The player waits for each note you play on your piano</span>
+</header>
+<main id="practice-page">
+  <section class="card" id="start-card" aria-label="Practise a song">
+    <h2>Practise a song</h2>
+    <div class="form-grid">
+      <label for="p-song">Song</label>
+      <select id="p-song" aria-label="Song"></select>
+      <label>Hand</label>
+      <div class="segmented" id="p-hand" role="radiogroup" aria-label="Hand">
+        <button data-hand="R" class="on" role="radio" aria-checked="true">Right</button>
+        <button data-hand="L" role="radio" aria-checked="false">Left</button>
+        <button data-hand="both" role="radio" aria-checked="false">Both</button>
+      </div>
+      <label for="p-speed">Speed</label>
+      <select id="p-speed" aria-label="Speed">
+        <option value="0.5">0.5× (slow)</option>
+        <option value="0.6">0.6×</option>
+        <option value="0.75">0.75×</option>
+        <option value="0.9">0.9×</option>
+        <option value="1" selected>1× (as recorded)</option>
+      </select>
+      <label>Options</label>
+      <label class="check"><input type="checkbox" id="p-hear"> Hear each step first <span class="dim">(the piano or laptop plays it once, then you do)</span></label>
+    </div>
+    <div class="row">
+      <a id="p-start" class="button primary" href="#">Start practising</a>
+      <span class="dim" id="p-note"></span>
+    </div>
+  </section>
+  <section class="card" id="week-card" aria-label="Your last two weeks">
+    <h2>Last two weeks</h2>
+    <div class="stats" id="p-stats"></div>
+    <div id="p-chart" class="chart-wrap wide"></div>
+  </section>
+  <section id="songs-card" aria-label="Songs you practised">
+    <h2 class="section-title">Songs you practised</h2>
+    <table class="sessions practised" id="p-table"></table>
+    <p class="dim section-note" id="p-empty" hidden>Nothing yet: choose a song above and press Start practising.</p>
+  </section>
+</main>
+<script type="module" src="/app/nav.js"></script>
+<script type="module" src="/app/practice.js"></script>
+</body>
+</html>

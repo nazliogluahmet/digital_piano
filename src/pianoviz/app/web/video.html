@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video · pianoviz</title>
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/nav.css">
+<style>
+body { display: flex; flex-direction: column; height: 100vh; }
+header#top { position: static; }
+video { flex: 1; min-height: 0; width: 100%; background: #000; }
+</style>
+</head>
+<body>
+<header id="top">
+  <a class="button" href="/app/library.html">← Songs</a>
+  <span id="title" class="brand"></span>
+</header>
+<video id="video" controls autoplay></video>
+<script type="module" src="/app/nav.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const src = params.get("src") || "";
+  if (src.startsWith("/out/")) document.getElementById("video").src = src; // only our own song files
+  document.getElementById("title").textContent = params.get("title") || "";
+</script>
+</body>
+</html>

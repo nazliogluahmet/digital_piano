@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create · pianoviz</title>
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/nav.css">
+</head>
+<body class="create">
+<header id="top">
+  <h1 class="page-title">Create</h1>
+  <span class="dim">Turn a recording into a song you can play, practise and watch</span>
+</header>
+<section id="add-panel" aria-label="Add a recording">
+  <div class="add-col">
+    <h3>1. Choose a recording <span class="dim">from your songs folder</span></h3>
+    <div class="row">
+      <button id="open-songs" title="Open the songs folder in File Explorer, to put new recordings there">Open songs folder</button>
+      <button id="refresh-files">Refresh list</button>
+    </div>
+    <div id="file-list" role="radiogroup" aria-label="Recordings"></div>
+  </div>
+  <div class="add-col">
+    <h3>2. Song list <span class="dim">(optional: cuts a long recording into its songs)</span></h3>
+    <textarea id="timeline" spellcheck="false" placeholder="One song per line with its start time, as in a video description:&#10;1. Daddy 00:00&#10;2. A L I E N 09:58&#10;3. The Hardest Part 14:34"></textarea>
+    <div id="timeline-info" class="dim"></div>
+    <label><input type="checkbox" id="opt-video"> Make videos too <span class="dim">(about a third more time)</span></label>
+    <label>Video look
+      <select id="opt-look" disabled aria-label="Video look">
+        <option value="plain" selected>Plain</option>
+        <option value="glow">Glow</option>
+        <option value="press">Key press</option>
+        <option value="sparks">Sparks</option>
+        <option value="rounded">Rounded bars</option>
+        <option value="loudness">Loudness colour</option>
+        <option value="all">All together</option>
+      </select>
+      <span class="dim">(with videos; set your usual one in Settings)</span>
+    </label>
+    <label><input type="checkbox" id="opt-falling"> Read the notes from the falling bars <span class="dim">(falling-notes videos only; not with a song list)</span></label>
+    <div class="row">
+      <button id="start-job" class="primary" disabled>Start</button>
+      <span id="estimate" class="dim"></span>
+    </div>
+    <div id="add-error" class="error" hidden></div>
+  </div>
+</section>
+<section class="card convert" id="convert-card" aria-label="A song you already have">
+  <h2>A song you already have</h2>
+  <div class="form-grid">
+    <label for="c-song">Song</label>
+    <select id="c-song" aria-label="Song"></select>
+    <label>Take with you</label>
+    <div class="row" id="c-files">
+      <a class="button" id="c-midi" download title="The notes as a MIDI file, with the pedal: opens in any music program">MIDI file</a>
+      <a class="button" id="c-sheet" download title="The sheet music as MusicXML: opens in MuseScore and similar programs">Sheet music (MusicXML)</a>
+      <a class="button" id="c-watch" title="The song's video, if it has one">Watch the video</a>
+    </div>
+    <label for="c-look">New video</label>
+    <div class="row">
+      <select id="c-look" aria-label="Look of the new video">
+        <option value="plain" selected>Plain</option>
+        <option value="glow">Glow</option>
+        <option value="press">Key press</option>
+        <option value="sparks">Sparks</option>
+        <option value="rounded">Rounded bars</option>
+        <option value="loudness">Loudness colour</option>
+        <option value="all">All together</option>
+      </select>
+      <button id="c-video" class="primary" disabled>Make a video</button>
+      <span class="dim" id="c-note"></span>
+    </div>
+  </div>
+  <div id="c-error" class="error" hidden></div>
+</section>
+<h2 class="section-title">Processing</h2>
+<section id="jobs" hidden aria-label="Processing" aria-live="polite"></section>
+<p id="no-jobs" class="dim section-note">Nothing is processing. Finished songs are in <a href="/app/library.html">Songs</a>.</p>
+<script type="module" src="/app/nav.js"></script>
+<script type="module" src="/app/create.js"></script>
+</body>
+</html>

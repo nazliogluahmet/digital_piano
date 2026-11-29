@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet music · pianoviz</title>
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/nav.css">
+</head>
+<body>
+<header id="top">
+  <a class="button" href="/app/library.html">← Songs</a>
+  <div class="brand" id="title">Sheet music</div>
+  <span class="dim push-right" id="sheet-note">Experimental: rhythms are rounded to the beat, so read it as a guide</span>
+  <button id="zoom-out" aria-label="Smaller">−</button>
+  <button id="zoom-in" aria-label="Larger">+</button>
+  <a class="button" id="download" download>Download MusicXML</a>
+</header>
+<main id="sheet-wrap">
+  <p id="sheet-status" class="dim">Writing the sheet music…</p>
+  <div id="sheet"></div>
+</main>
+<script src="/app/vendor/opensheetmusicdisplay-2.2.0.min.js"></script>
+<script type="module" src="/app/nav.js"></script>
+<script type="module" src="/app/sheet.js"></script>
+</body>
+</html>

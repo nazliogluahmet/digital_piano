@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Songs · pianoviz</title>
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/nav.css">
+</head>
+<body>
+<header id="top">
+  <h1 class="page-title">Songs</h1>
+  <input id="search" type="search" placeholder="Search titles, keys, chords, notes…" aria-label="Search songs">
+  <nav id="views" aria-label="Show">
+    <button data-view="all">All songs</button>
+    <button data-view="favourites">★ Favourites</button>
+    <select id="setlist-view" aria-label="Setlists"></select>
+  </nav>
+  <span id="listen-buttons" hidden>
+    <button id="listen-list" title="Play the songs shown here one after another, in the background (the bar at the bottom keeps playing as you move around)">▶ Listen</button>
+    <button id="shuffle-list" title="The same, in a mixed-up order">⇄ Shuffle</button>
+    <span id="listen-sound" class="segmented" role="radiogroup" aria-label="Listen to">
+      <button data-sound="original" role="radio" title="The recording, as it is">Original</button>
+      <button data-sound="piano" role="radio" title="Your digital piano (the FP-10) plays each song's notes; the recording is muted">Digital piano</button>
+    </span>
+    <span id="listen-octave-box" title="Your digital piano plays the songs an octave or two higher or lower: the same key, only higher or lower">
+      <span class="dim">Octave</span>
+      <span id="listen-octave" class="segmented" role="radiogroup" aria-label="Octave on your piano">
+        <button data-octave="-2" role="radio">−2</button><button data-octave="-1" role="radio">−1</button><button data-octave="0" role="radio">0</button><button data-octave="1" role="radio">+1</button><button data-octave="2" role="radio">+2</button>
+      </span>
+    </span>
+    <span id="listen-piano" class="dim"></span>
+  </span>
+  <a class="button primary push-right" href="/app/create.html" title="Turn a recording from your songs folder into players (and videos)">+ Add recording</a>
+</header>
+<div id="setlist-bar" hidden>
+  <span id="setlist-name"></span>
+  <button id="setlist-rename">Rename</button>
+  <button id="setlist-delete" class="danger">Delete setlist</button>
+  <span class="dim">Add songs with “+ Setlist” in All songs.</span>
+</div>
+<main id="list" aria-live="polite"></main>
+<p id="empty" class="dim" hidden></p>
+<script type="module" src="/app/nav.js"></script>
+<script type="module" src="/app/app.js"></script>
+</body>
+</html>

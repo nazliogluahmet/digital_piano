@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · pianoviz</title>
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/nav.css">
+</head>
+<body class="settings">
+<header id="top">
+  <h1 class="page-title">Settings</h1>
+  <span class="dim" id="saved" aria-live="polite"></span>
+</header>
+<main id="settings-page">
+  <section class="card">
+    <h2>Your folders</h2>
+    <div class="folder-row"><span>Songs folder</span><code id="f-songs"></code><button data-folder="songs">Open</button></div>
+    <p class="dim hint">Put recordings here, then add them in Create.</p>
+    <div class="folder-row"><span>Finished songs</span><code id="f-out"></code><button data-folder="out">Open</button></div>
+    <div class="folder-row"><span>App data</span><code id="f-data"></code><button data-folder="data">Open</button></div>
+    <p class="dim hint">Your favourites, notes, setlists and practice history live in the app data folder, on this computer only.</p>
+  </section>
+  <section class="card">
+    <h2>In a song's player</h2>
+    <div class="form-grid">
+      <label for="s-look">How the notes look</label>
+      <select id="s-look">
+        <option value="plain">Plain</option>
+        <option value="glow">Glow</option>
+        <option value="press">Key press</option>
+        <option value="sparks">Sparks</option>
+        <option value="rounded">Rounded bars</option>
+        <option value="loudness">Loudness colour</option>
+        <option value="all">All together</option>
+      </select>
+      <label>Pedal</label>
+      <label class="check"><input type="checkbox" id="s-ringing"> Show notes the pedal keeps sounding as faint tails</label>
+    </div>
+  </section>
+  <section class="card">
+    <h2>When creating songs</h2>
+    <div class="form-grid">
+      <label>Videos</label>
+      <label class="check"><input type="checkbox" id="s-videos"> Make a video too, by default <span class="dim">(takes about a third more time)</span></label>
+      <label for="s-video-look">Video look</label>
+      <select id="s-video-look">
+        <option value="plain">Plain</option>
+        <option value="glow">Glow</option>
+        <option value="press">Key press</option>
+        <option value="sparks">Sparks</option>
+        <option value="rounded">Rounded bars</option>
+        <option value="loudness">Loudness colour</option>
+        <option value="all">All together</option>
+      </select>
+    </div>
+  </section>
+  <section class="card">
+    <h2>The side menu</h2>
+    <div class="form-grid">
+      <label>Menu</label>
+      <div class="segmented" id="s-nav" role="radiogroup" aria-label="Side menu">
+        <button data-nav="full" role="radio">Names and icons</button>
+        <button data-nav="slim" role="radio">Icons only</button>
+      </div>
+    </div>
+    <p class="dim hint">A song's player always uses icons only, to leave room for the notes.</p>
+  </section>
+  <section class="card">
+    <h2>About</h2>
+    <p id="about" class="dim"></p>
+    <p class="dim">Everything stays on this computer: pianoviz only talks to itself. These choices are kept in this app's own storage.</p>
+  </section>
+</main>
+<script type="module" src="/app/nav.js"></script>
+<script type="module" src="/app/settings.js"></script>
+</body>
+</html>

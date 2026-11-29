@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn · pianoviz</title>
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/nav.css">
+</head>
+<body class="learn">
+<header id="top">
+  <h1 class="page-title">Learn</h1>
+  <span class="push-right" id="piano-status">Piano: not connected</span>
+  <button id="piano-connect" hidden>Connect piano</button>
+  <label id="computer-keys-label" title="No piano? Z S X D C V… play from C3, Q 2 W 3 E R… from C4">
+    <input type="checkbox" id="computer-keys"> Computer keys
+  </label>
+</header>
+<div id="learn">
+  <nav id="lesson-list" aria-label="Lessons"></nav>
+  <main id="lesson" aria-live="polite"></main>
+</div>
+<footer id="your-keys">
+  <span class="dim">Your keys</span>
+  <div id="your-keyboard"></div>
+  <strong id="your-chord"></strong>
+</footer>
+<script type="module" src="/app/nav.js"></script>
+<script type="module" src="/app/learn.js"></script>
+</body>
+</html>

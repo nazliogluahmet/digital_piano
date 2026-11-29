@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pianoviz</title>
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/nav.css">
+</head>
+<body class="home">
+<header id="top">
+  <h1 class="page-title" id="greeting">Welcome back</h1>
+  <span class="dim" id="summary"></span>
+</header>
+<main id="home" aria-live="polite">
+  <div class="cards" id="cards"></div>
+  <div class="columns">
+    <section><h2>Recently added</h2><div id="recent-songs" class="song-list"></div></section>
+    <section><h2>Favourites</h2><div id="favourite-songs" class="song-list"></div></section>
+  </div>
+</main>
+<script type="module" src="/app/nav.js"></script>
+<script type="module" src="/app/home.js"></script>
+</body>
+</html>
