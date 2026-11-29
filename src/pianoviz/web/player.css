@@ -1,0 +1,79 @@
+:root {
+  color-scheme: dark;
+  --bg: #10121a;
+  --panel: #0b0c12;
+  --control: #1c1f2b;
+  --rule: #282c3a;
+  --text: #eceef4;
+  --dim: #868ca0;
+  --right: #56c4f8;
+  --left: #ffaa3c;
+  --you: #4ade80;
+  --practice: #fde047;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 "DejaVu Sans", "Segoe UI", system-ui, sans-serif;
+}
+body { display: flex; flex-direction: column; overflow: hidden; }
+#stage { flex: 1; width: 100%; min-height: 0; display: block; }
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-top: 1px solid var(--rule);
+}
+.group { display: inline-flex; align-items: center; gap: 6px; }
+button, select {
+  background: var(--control);
+  color: var(--text);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font: inherit;
+}
+button { padding: 6px 10px; min-width: 36px; cursor: pointer; }
+button:hover, select:hover { border-color: var(--dim); }
+button.on { border-color: var(--right); color: var(--right); }
+#play { min-width: 48px; }
+#library-link {
+  color: var(--text); text-decoration: none; padding: 6px 10px;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--control);
+}
+#library-link:hover { border-color: var(--dim); }
+#library-link[hidden] { display: none; }
+#record.on { border-color: #f87171; color: #f87171; }
+#take-info { color: var(--dim); font-variant-numeric: tabular-nums; }
+#take-download { color: var(--right); }
+#take-download[hidden], #take-toggle[hidden], #sound-label[hidden], #ringing-label[hidden] { display: none; }
+select { padding: 5px 6px; }
+#seek { flex: 1 1 220px; min-width: 0; accent-color: var(--right); }
+#time, #loop-info { color: var(--dim); font-variant-numeric: tabular-nums; }
+label { display: inline-flex; align-items: center; gap: 6px; color: var(--dim); cursor: pointer; }
+#hand-L { accent-color: var(--left); }
+#hand-R { accent-color: var(--right); }
+.hand-L { color: var(--left); }
+.hand-R { color: var(--right); }
+#audio-note { color: var(--left); }
+#practice-info { color: var(--practice); font-variant-numeric: tabular-nums; }
+#piano-status { color: var(--dim); }
+#piano-status.connected { color: var(--you); }
+body.live-page [data-song-only] { display: none !important; }
+body.piano-connected #computer-keys-label { display: none; }
+#rec-volume, #piano-volume { width: 90px; accent-color: var(--right); }
+body:not(.piano-connected) #piano-volume-label { display: none; }
+select:disabled { opacity: 0.5; cursor: not-allowed; }
+.keys { color: var(--dim); font-size: 12px; margin-left: auto; }
+@media (max-width: 640px) {
+  .keys { display: none; }
+  /* play + time, then the seek bar on its own row, then the rest */
+  #controls > * { order: 2; }
+  #play, #time { order: 0; }
+  #seek { order: 1; flex-basis: 100%; }
+}

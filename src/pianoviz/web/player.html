@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ · pianoviz</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="controls">
+  <a id="library-link" href="/app/library.html" hidden title="Back to your song library">← Songs</a>
+  <button id="play" title="Play / pause (Space)" data-song-only>▶</button>
+  <span id="time" data-song-only>0:00 / 0:00</span>
+  <input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Position" data-song-only>
+  <label class="group" data-song-only>Speed
+    <select id="speed" aria-label="Playback speed">
+      <option value="0.5">0.5×</option>
+      <option value="0.6">0.6×</option>
+      <option value="0.75">0.75×</option>
+      <option value="0.9">0.9×</option>
+      <option value="1" selected>1×</option>
+    </select>
+  </label>
+  <label data-song-only title="A click on each beat of the song (louder on the first beat of a bar)">
+    <input type="checkbox" id="click"> Click
+  </label>
+  <span class="group" data-song-only>
+    <button id="loop-a" title="Set loop start here ([)">A</button>
+    <button id="loop-b" title="Set loop end here (])">B</button>
+    <button id="loop-clear" title="Clear loop (Esc)">✕</button>
+    <span id="loop-info"></span>
+  </span>
+  <span class="group" data-song-only>
+    <label class="hand-L"><input type="checkbox" id="hand-L" checked> Left hand</label>
+    <label class="hand-R"><input type="checkbox" id="hand-R" checked> Right hand</label>
+  </span>
+  <label id="sound-label" class="group" data-song-only
+    title="Recording: the original audio. Each hand: the song re-played from its notes, one track per hand, so switching a hand off mutes it. Notes: the notes played live on your piano (or the laptop), which also works in another key">Sound
+    <select id="sound" aria-label="Sound">
+      <option value="recording" selected>Recording</option>
+      <option value="hands">Each hand</option>
+      <option value="notes">Notes (piano or laptop)</option>
+    </select>
+  </label>
+  <label class="group" data-song-only title="Play the song in another key (the notes, chords and key names move together), or an octave or two higher or lower in the same key. The recording can't be shifted, so the notes play instead">Key
+    <select id="shift" aria-label="Key">
+      <option value="-24">2 octaves down</option><option value="-12">1 octave down</option>
+      <option value="-6">−6</option><option value="-5">−5</option><option value="-4">−4</option>
+      <option value="-3">−3</option><option value="-2">−2</option><option value="-1">−1</option>
+      <option value="0" selected>Original</option>
+      <option value="1">+1</option><option value="2">+2</option><option value="3">+3</option>
+      <option value="4">+4</option><option value="5">+5</option><option value="6">+6</option>
+      <option value="12">1 octave up</option><option value="24">2 octaves up</option>
+    </select>
+  </label>
+  <label class="group" data-song-only title="Show and practise only part of the song: its top notes (the tune) or its lowest notes (the bass)">Show
+    <select id="show" aria-label="Show">
+      <option value="all" selected>All notes</option>
+      <option value="melody">Melody</option>
+      <option value="bass">Bass</option>
+    </select>
+  </label>
+  <span id="shift-note" data-song-only></span>
+  <label class="group" data-song-only title="How the notes look: the effects from the animation examples">Look
+    <select id="look" aria-label="Look">
+      <option value="plain" selected>Plain</option>
+      <option value="glow">Glow</option>
+      <option value="press">Key press</option>
+      <option value="sparks">Sparks</option>
+      <option value="rounded">Rounded bars</option>
+      <option value="loudness">Loudness colour</option>
+      <option value="all">All together</option>
+    </select>
+  </label>
+  <label id="ringing-label" data-song-only hidden
+    title="Bright: the key is down. Faint: the sustain pedal keeps the note sounding after the finger lifts">
+    <input type="checkbox" id="ringing" checked> Ringing
+  </label>
+  <label class="group" data-song-only title="Playback waits at each note until you play it">Practice
+    <select id="practice" aria-label="Practice mode">
+      <option value="off" selected>Off</option>
+      <option value="R">Right hand</option>
+      <option value="L">Left hand</option>
+      <option value="both">Both hands</option>
+    </select>
+  </label>
+  <label data-song-only title="In practice mode, the piano plays each step once before it waits for you (H plays it again)">
+    <input type="checkbox" id="hear-first"> Hear first
+  </label>
+  <span id="practice-info" data-song-only></span>
+  <label data-song-only title="The piano (or the laptop, if none is connected) plays the song's chords: a block chord on each bar">
+    <input type="checkbox" id="backing"> Chord backing
+  </label>
+  <span class="group" id="piano-group">
+    <span id="piano-status">Piano: not connected</span>
+    <button id="piano-connect" hidden title="Let this page use your MIDI piano (the browser asks once)">Connect piano</button>
+    <label data-song-only title="Your piano plays these notes of the song on its own sound (connect it first)">Piano plays
+      <select id="piano-plays" disabled aria-label="Piano plays">
+        <option value="off" selected>Off</option>
+        <option value="L">Left hand</option>
+        <option value="R">Right hand</option>
+        <option value="both">Both hands</option>
+      </select>
+    </label>
+    <label data-song-only title="Volume of the song's original audio. Turn it down to hear only your piano play along">Song volume
+      <input id="rec-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Song volume">
+    </label>
+    <label id="piano-volume-label" title="Volume of the notes the laptop sends to your piano, in 128 fine steps">Piano volume
+      <input id="piano-volume" type="range" min="0" max="127" step="1" value="100" aria-label="Piano volume">
+    </label>
+    <label id="computer-keys-label" title="No piano connected? Play with the computer keyboard: Z S X D C V… from C3, Q 2 W 3 E R… from C4">
+      <input type="checkbox" id="computer-keys"> Computer keys
+    </label>
+    <button id="record" title="Record what you play. Play along with the song, then see your notes on the song's and how they compare">● Record</button>
+    <span id="take-info"></span>
+    <button id="take-toggle" hidden title="Show or hide your recorded notes over the song's">Hide my take</button>
+    <a id="take-download" hidden download="my take.mid">Download .mid</a>
+  </span>
+  <span id="audio-note" hidden data-song-only>Audio not available: playing silently</span>
+  <span class="keys" data-song-only>Space play · ←/→ 5 s · [ ] loop · Esc clear · Enter skip · H hear · click a key or chord to hear it</span>
+</div>
+<audio id="audio" src="__AUDIO_SRC__" preload="auto"></audio>
+<script type="application/json" id="score-data">__SCORE_JSON__</script>
+<script type="application/json" id="hand-tracks">__HANDS_JSON__</script>
+<script type="module">
+/*__JS__*/
+</script>
+</body>
+</html>
